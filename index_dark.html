@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Apolo Cordeiro | Fisioterapeuta</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;700&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --primary: #C0A062;
+            --dark: #080808;
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+            height: 100dvh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+        }
+
+        /* SECTION SETUP */
+        section {
+            height: 100dvh;
+            width: 100%;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* FLEX UTILS */
+        .align-left {
+            align-items: flex-start !important;
+            text-align: left;
+            padding-left: 10%;
+        }
+
+        .align-right {
+            align-items: flex-end !important;
+            text-align: right;
+            padding-right: 10%;
+        }
+
+        /* BACKGROUND LAYER & ANIMATION */
+        .bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            transform-origin: center;
+            animation: panZoom 30s infinite alternate ease-in-out;
+            transition: all 0.5s ease-out;
+        }
+
+        .bg-layer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            /* Subtle overlay */
+        }
+
+        @keyframes panZoom {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* TYPOGRAPHY */
+        h1,
+        h2,
+        h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        h1 {
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+            max-width: 60%;
+        }
+
+        h2 {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        p {
+            font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+            max-width: 800px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out 0.2s;
+            line-height: 1.6;
+        }
+
+        /* REVEAL ANIMATIONS (Triggered by JS) */
+        section.active h1,
+        section.active p,
+        section.active .content-box,
+        section.active .cards-container,
+        section.active .mini-gallery {
+            opacity: 1 !important;
+            transform: translateY(0) scale(1) !important;
+        }
+
+        /* NAV DOTS */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: var(--primary);
+            transform: scale(1.5);
+        }
+
+        /* CONTENT BOX (Fixed Nesting Issue) */
+        .content-box {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 700px;
+            width: 90%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out 0.3s;
+        }
+
+        .stat-grid {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 2rem;
+            color: var(--primary);
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .stat-item span {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* HERO & ABOUT BACKGROUNDS (Desktop: Keep Clean Split) */
+        #hero .bg-layer {
+            /* Image Right (50%), Text Left */
+            width: 50%;
+            left: 50%;
+            top: 0;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, transparent 100%),
+                url('imagens/Inicio.jpg') center center/cover no-repeat;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #about .bg-layer {
+            /* Image Left (50%), Text Right */
+            width: 50%;
+            left: 0;
+            top: 0;
+            background: linear-gradient(to left, rgba(0, 0, 0, 0.5) 0%, transparent 100%),
+                url('imagens/sobre.jpg') center center/cover no-repeat;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* SERVICES */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 1400px;
+            padding: 0 20px;
+            margin-top: 40px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out 0.4s;
+        }
+
+        .cards-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .service-card {
+            height: 320px;
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        #services .bg-layer {
+            background: url('https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=1600&h=900&fit=crop') center/cover no-repeat;
+            filter: brightness(0.4);
+        }
+
+        /* GALLERY & CONTACT */
+        #gallery .bg-layer {
+            background: linear-gradient(to bottom, #000, #111);
+        }
+
+        .mini-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 30px;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1s ease-out 0.3s;
+        }
+
+        .mini-gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.4s;
+            cursor: pointer;
+        }
+
+        .mini-gallery img:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        #contact .bg-layer {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('imagens/Inicio.jpg') center/cover no-repeat;
+        }
+
+        #contact h1,
+        #contact p {
+            text-align: center;
+            max-width: 90%;
+            /* Ensure text uses available width and stays centered */
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-family: 'Oswald', sans-serif;
+            margin-top: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s;
+            animation: pulse-green 2s infinite;
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* === MOBILE OPTIMIZATIONS === */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 20px 80px 20px !important;
+                text-align: center !important;
+                justify-content: flex-end !important;
+            }
+
+            .align-left,
+            .align-right {
+                align-items: center !important;
+                text-align: center !important;
+                padding: 0 !important;
+            }
+
+            /* HERO: Center Face Top, Text Bottom */
+            #hero {
+                padding-bottom: 100px !important;
+                /* Adjusted to lower text slightly */
+            }
+
+            #hero .bg-layer {
+                width: 100% !important;
+                left: 0 !important;
+                background: linear-gradient(to top, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 0.2) 60%),
+                    url('imagens/Inicio.jpg') top center/cover no-repeat !important;
+            }
+
+            #hero h1 {
+                max-width: 100% !important;
+                text-align: center !important;
+                font-size: 2.8rem !important;
+            }
+
+            #hero p {
+                text-align: center !important;
+                margin: 15px auto 0 !important;
+            }
+
+            #hero div[style*="position: absolute"] {
+                bottom: 20px !important;
+            }
+
+            /* ABOUT: Center Face Top, Text Bottom */
+            #about .bg-layer {
+                width: 100% !important;
+                left: 0 !important;
+                background: linear-gradient(to top, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.1) 60%),
+                    url('imagens/sobre.jpg') top center/cover no-repeat !important;
+            }
+
+            #about .content-box {
+                margin: 0 auto !important;
+                text-align: center !important;
+                background: rgba(0, 0, 0, 0.6) !important;
+                backdrop-filter: blur(5px);
+                width: 100% !important;
+                max-width: 100% !important;
+                margin-bottom: 20px !important;
+            }
+
+            #about h2,
+            #about p {
+                text-align: center !important;
+            }
+
+            .stat-grid {
+                justify-content: center !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+            }
+
+            .mini-gallery img {
+                height: 200px;
+            }
+
+            /* Services Grid Mobile */
+            .cards-container {
+                grid-template-columns: repeat(2, 1fr) !important;
+                padding: 0 !important;
+            }
+
+            .service-card {
+                height: auto;
+                min-height: 180px;
+                padding: 15px;
+            }
+
+            .service-card i {
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+            }
+
+            .service-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .service-card span {
+                font-size: 0.8rem;
+                line-height: 1.3;
+            }
+
+            /* Restore Mobile Font Sizes */
+            h2 {
+                font-size: 2.5rem !important;
+            }
+
+            p {
+                font-size: 1rem !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="nav-dots">
+        <div class="dot active" onclick="document.getElementById('hero').scrollIntoView()"></div>
+        <div class="dot" onclick="document.getElementById('about').scrollIntoView()"></div>
+        <div class="dot" onclick="document.getElementById('services').scrollIntoView()"></div>
+        <div class="dot" onclick="document.getElementById('gallery').scrollIntoView()"></div>
+        <div class="dot" onclick="document.getElementById('contact').scrollIntoView()"></div>
+    </div>
+
+    <!-- SEÇÃO 1: HERO -->
+    <section id="hero" class="align-left">
+        <div class="bg-layer"></div>
+        <h1 style="text-align: left;">Apolo Cordeiro</h1>
+        <h2 style="color: var(--primary); font-weight: 300; letter-spacing: 5px; margin-top: 10px; text-align: left;">
+            Fisioterapeuta</h2>
+        <p style="text-align: left; margin: 20px 0 0 0;">Cuidado que transforma movimento em vida.</p>
+        <div
+            style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite;">
+            ↓
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: SOBRE -->
+    <section id="about" class="align-right">
+        <div class="bg-layer"></div>
+        <div class="content-box" style="margin-right: 0; margin-left: auto; max-width: 500px;">
+            <h2 style="color: var(--primary); margin-bottom: 20px; text-align: right;">Sobre Mim</h2>
+            <p style="text-align: right; margin: 0; font-size: 1.1rem;">
+                Sou especialista em traumato-ortopedia e quiropraxia clínica, com formação avançada no tratamento da
+                coluna vertebral.
+                <br><br>
+                Meu trabalho é pautado na ciência e na prática clínica diária, combinando técnicas manuais precisas e
+                tecnologia para promover alívio, recuperação e performance.
+            </p>
+
+
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3: SERVIÇOS -->
+    <section id="services">
+        <div class="bg-layer"></div>
+        <h2>Áreas de Atuação</h2>
+        <p>Deslize para ver os tratamentos</p>
+
+        <div class="cards-container">
+            <div class="service-card">
+                <i class="ph ph-hands-clapping"></i>
+                <h3>Quiropraxia</h3>
+                <span>Alinhamento da coluna vertebral, corrigindo desequilíbrios.</span>
+            </div>
+            <div class="service-card">
+                <i class="ph ph-first-aid"></i>
+                <h3>Traumato-Ortopedia</h3>
+                <span>Reabilitação avançada para lesões e pós-operatórios.</span>
+            </div>
+            <div class="service-card">
+                <i class="ph ph-arrows-out-line-vertical"></i>
+                <h3>Coluna Vertebral</h3>
+                <span>Tratamentos especializados para hérnias e dores crônicas.</span>
+            </div>
+            <div class="service-card">
+                <i class="ph ph-hand-palm"></i>
+                <h3>Terapia Manual</h3>
+                <span>Liberação miofascial e técnicas para restaurar a mobilidade.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: GALERIA -->
+    <section id="gallery">
+        <div class="bg-layer"></div>
+        <h2>Na Prática</h2>
+        <p>Resultados reais, tratamento humanizado.</p>
+        <div class="mini-gallery content-box" style="background: transparent; border: none; padding: 0;">
+            <!-- Using Local Images -->
+            <img src="imagens/trabalhando01.jpg" alt="Atendimento Quiropraxia">
+            <img src="imagens/trabalahndo02.jpg" alt="Terapia Manual">
+        </div>
+    </section>
+
+    <!-- SEÇÃO 5: CONTATO -->
+    <section id="contact">
+        <div class="bg-layer"></div>
+        <h1 style="font-size: 4rem;">Vamos Agendar?</h1>
+        <p>Sua saúde não pode esperar. Entre em contato diretamente comigo.</p>
+        <a href="https://wa.me/5511999999999" class="btn-whatsapp">
+            <i class="ph ph-whatsapp-logo" style="font-size: 2rem;"></i>
+            Agendar Consulta
+        </a>
+    </section>
+
+    <script>
+        // Intersection Observer for Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+
+                    // Update Dots
+                    document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+                    const id = entry.target.id;
+                    const index = ['hero', 'about', 'services', 'gallery', 'contact'].indexOf(id);
+                    if (index >= 0) document.querySelectorAll('.dot')[index].classList.add('active');
+                }
+            });
+        }, { threshold: 0.5 }); // Trigger when 50% visible
+
+        document.querySelectorAll('section').forEach(sec => {
+            observer.observe(sec);
+        });
+    </script>
+
+</body>
+
+</html>

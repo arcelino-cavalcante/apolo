@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Apolo Cordeiro | Selecione a Versão</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&family=Roboto:wght@300;400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .split {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+            position: relative;
+            cursor: pointer;
+            text-decoration: none;
+            /* For the anchor tag wrapper */
+        }
+
+        /* DARK SIDE */
+        .split.dark {
+            background-color: #080808;
+            color: #C0A062;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .split.dark:hover {
+            flex: 1.5;
+            background-color: #000;
+        }
+
+        /* LIGHT SIDE */
+        .split.light {
+            background-color: #F5F7FA;
+            color: #2E8B57;
+            border-left: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .split.light:hover {
+            flex: 1.5;
+            background-color: #fff;
+        }
+
+        /* CONTENT */
+        h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+
+        p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            border: 1px solid currentColor;
+            padding: 10px 30px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            z-index: 2;
+        }
+
+        .split:hover p {
+            background: currentColor;
+            color: inherit;
+            /* This trick might need specific override */
+        }
+
+        /* Specific hover text color overrides */
+        .split.dark:hover p {
+            color: #000;
+        }
+
+        .split.light:hover p {
+            color: #fff;
+        }
+
+        /* CENTER LOGO (Absolute) */
+        .center-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            background: #111;
+            color: #fff;
+            padding: 20px;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #333;
+            text-align: center;
+            font-size: 0.8rem;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .split {
+                width: 100%;
+                height: 50%;
+            }
+
+            .split:hover {
+                flex: 1;
+                height: 60%;
+            }
+
+            /* Slight vertical expansion */
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="center-logo">
+        DR.<br>APOLO
+    </div>
+
+    <!-- Link Wrapper for Dark Version -->
+    <a href="index_dark.html" class="split dark">
+        <h2>Versão Dark</h2>
+        <p>Visualizar</p>
+    </a>
+
+    <!-- Link Wrapper for Light Version -->
+    <a href="index_light.html" class="split light">
+        <h2>Versão Light</h2>
+        <p>Visualizar</p>
+    </a>
+
+</body>
+
+</html>
